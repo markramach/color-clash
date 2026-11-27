@@ -11,6 +11,9 @@ A fast match-the-card game. Play against bots, or online with friends on your ow
 - **⊘ Skip**: next player misses a turn · **⇄ Reverse**: change direction · **+2**: next player picks up 2
 - **✦ Wild**: pick the color · **+4 Wild**: pick the color and the next player picks up 4
 
+## Themes
+Tap **Theme** to switch between Classic, Galaxy, Moonlight, Synthwave and Dragonfire. It only changes your own screen.
+
 ## House rules (optional, chosen by the host)
 - **Stacking**: hit with a +2? Stack a +2 or +4 to pass it on. Can't stack? Take the whole pile-up.
 - **Last card**: down to 2 cards? Hit **Last card!** before you play, or draw 2.

@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Color Clash</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Cinzel:wght@600;800&family=Audiowide&family=MedievalSharp&display=swap">
 <style>
   :root {
     --red: #e53935; --yellow: #f9b000; --green: #43a047; --blue: #1e88e5;
@@ -241,6 +244,93 @@
   @media (max-height: 700px) and (min-width: 561px) {
     #piles .card { --cw: 100px; }
   }
+
+  /* ===== Themes ===== */
+  .card { border-color: var(--edge, #fff); box-shadow: 0 4px 10px rgba(0,0,0,.35), var(--card-glow, 0 0 0 transparent); }
+  .card .oval { background: var(--face, #fff); }
+  .card.back { background: var(--back-bg, #11152a); }
+  .card.back .oval { background: var(--back-oval, linear-gradient(135deg, var(--red), var(--yellow), var(--green), var(--blue))); }
+  h1, .panel h2, .card .sym, .card .corner, .code, #turnMsg { font-family: var(--display, inherit); }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+
+  /* Galaxy: space opera */
+  body[data-theme="galaxy"] {
+    --bg1: #1a1446; --bg2: #03030c; --panel: #0e0f26; --line: #2b2f5e; --text: #eef1ff; --muted: #9ea6d6;
+    --accent: #4fd1ff; --hot: #ff3b6b; --red: #ff3b4e; --yellow: #ffbf3a; --green: #22d47f; --blue: #3a7bff;
+    --edge: #dfe8ff; --card-glow: 0 0 14px rgba(79,209,255,.35); --display: "Orbitron", system-ui, sans-serif;
+    --back-bg: #05061a; --back-oval: radial-gradient(circle at 35% 35%, #9fe8ff, #3a7bff 45%, #1a1446 75%);
+    background: radial-gradient(ellipse at 15% 20%, rgba(140,70,220,.35), transparent 50%),
+                radial-gradient(ellipse at 85% 75%, rgba(30,120,230,.3), transparent 50%),
+                radial-gradient(circle at 50% 35%, var(--bg1), var(--bg2));
+  }
+  body[data-theme="galaxy"]::before {
+    background-image:
+      radial-gradient(1px 1px at 20px 30px, #fff, transparent), radial-gradient(1px 1px at 130px 80px, #cff, transparent),
+      radial-gradient(1.5px 1.5px at 60px 140px, #fff, transparent), radial-gradient(1px 1px at 170px 170px, #ffd, transparent),
+      radial-gradient(1px 1px at 90px 50px, #fff, transparent), radial-gradient(1.5px 1.5px at 185px 25px, #fff, transparent);
+    background-size: 200px 200px; opacity: .8; animation: drift 180s linear infinite;
+  }
+  @keyframes drift { to { background-position: 400px 200px; } }
+
+  /* Moonlight: vampire romance in a misty forest */
+  body[data-theme="moonlight"] {
+    --bg1: #222b3d; --bg2: #0a0d14; --panel: #141924; --line: #2c3445; --text: #ece7dd; --muted: #a9a398;
+    --accent: #b3263c; --hot: #d63a52; --red: #a3182f; --yellow: #c79a1e; --green: #2f6b4f; --blue: #3b5b86;
+    --face: #f3eee2; --edge: #d9d4c7; --display: "Cinzel", Georgia, serif;
+    --back-bg: #10131b; --back-oval: radial-gradient(circle at 50% 50%, #e9e4d6 0 30%, #a3182f 31% 60%, #10131b 61%);
+    background: radial-gradient(circle at 84% 9%, #f4f1e6 0 30px, rgba(244,241,230,.22) 33px, transparent 110px),
+                linear-gradient(180deg, var(--bg1), var(--bg2));
+  }
+  body[data-theme="moonlight"]::before {
+    background:
+      linear-gradient(180deg, transparent 55%, rgba(190,200,220,.10) 80%, rgba(190,200,220,.16)),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='170' viewBox='0 0 260 170'%3E%3Cpath fill='%23060810' d='M0 170L18 80 36 170zM28 170L55 30 82 170zM70 170L92 95 114 170zM104 170L134 15 164 170zM152 170L172 85 192 170zM182 170L208 45 234 170zM224 170L246 100 268 170z'/%3E%3C/svg%3E") bottom left / 260px 170px repeat-x;
+    opacity: .9;
+  }
+  body[data-theme="moonlight"] .card.back .sym { color: #f3eee2; }
+
+  /* Synthwave: neon on a retro grid */
+  body[data-theme="neon"] {
+    --bg1: #2b0045; --bg2: #0a0014; --panel: #160026; --line: #3d1660; --text: #fdf0ff; --muted: #c49bd9;
+    --accent: #00e5ff; --hot: #ff2e88; --red: #ff2e88; --yellow: #f9f871; --green: #00f5a0; --blue: #00c8ff;
+    --face: #140024; --edge: #fff; --display: "Audiowide", system-ui, sans-serif;
+    --back-bg: #140024; --back-oval: linear-gradient(180deg, #ffd23f, #ff2e88 60%, #7b2cbf);
+    background: radial-gradient(circle at 50% 38%, rgba(255,46,136,.25), transparent 45%), linear-gradient(180deg, var(--bg1), var(--bg2) 70%);
+  }
+  body[data-theme="neon"]::before {
+    inset: 52% -60% -10% -60%;
+    background-image: linear-gradient(rgba(255,46,136,.55) 1px, transparent 1px), linear-gradient(90deg, rgba(0,200,255,.45) 1px, transparent 1px);
+    background-size: 46px 46px; transform: perspective(320px) rotateX(62deg); transform-origin: top;
+    mask-image: linear-gradient(180deg, transparent, #000 35%); -webkit-mask-image: linear-gradient(180deg, transparent, #000 35%);
+  }
+  body[data-theme="neon"] .card { box-shadow: 0 0 14px var(--c), 0 4px 10px rgba(0,0,0,.5); }
+  body[data-theme="neon"] .card.back { box-shadow: 0 0 14px #ff2e88, 0 4px 10px rgba(0,0,0,.5); }
+  body[data-theme="neon"] .card:not(.wild) .corner { color: #140024; text-shadow: none; }
+  body[data-theme="neon"] .card .sym { text-shadow: 0 0 8px var(--c); }
+
+  /* Dragonfire: fantasy parchment and embers */
+  body[data-theme="ember"] {
+    --bg1: #2a140b; --bg2: #070302; --panel: #1d120c; --line: #3d2618; --text: #f3e6cf; --muted: #b59b7d;
+    --accent: #e0782a; --hot: #c8361e; --red: #c8361e; --yellow: #d9962a; --green: #4f8a3a; --blue: #2c5d8a;
+    --face: #f1e3c6; --edge: #d8b46a; --card-glow: 0 0 10px rgba(255,140,40,.25); --display: "MedievalSharp", Georgia, serif;
+    --back-bg: #2a140b; --back-oval: radial-gradient(circle at 50% 60%, #ffd27a, #e0782a 40%, #8a1f0e 75%);
+    background: radial-gradient(ellipse at 50% 115%, rgba(255,100,20,.45), transparent 55%), linear-gradient(180deg, var(--bg1), var(--bg2));
+  }
+  body[data-theme="ember"]::before {
+    background-image:
+      radial-gradient(2px 2px at 30px 160px, #ffb347, transparent), radial-gradient(1.5px 1.5px at 110px 60px, #ff7b29, transparent),
+      radial-gradient(2px 2px at 170px 120px, #ffd27a, transparent), radial-gradient(1.5px 1.5px at 70px 20px, #ff9a3c, transparent);
+    background-size: 200px 200px; opacity: .7; animation: rise 40s linear infinite;
+  }
+  @keyframes rise { to { background-position: 60px -800px; } }
+
+  /* Theme picker */
+  #themeModal { z-index: 12; }
+  .themes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+  .themes button { height: 86px; border-radius: 12px; color: #fff; font-weight: 800; letter-spacing: 1px; display: flex; align-items: flex-end; padding: 10px; text-shadow: 0 1px 3px #000; border: 2px solid transparent; }
+  .themes button.on { border-color: #fff; box-shadow: 0 0 0 3px var(--accent); }
+  .themelink { margin-top: 14px; background: transparent; color: var(--muted); font-size: 14px; }
+  @media (prefers-reduced-motion: reduce) { body::before { animation: none !important; } }
   #callBtn { display: none; background: var(--hot); color: #fff; border: 0; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
 </style>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -249,7 +339,8 @@
 <header>
   <h1><span>Co</span><span>lor</span> <span>Cla</span><span>sh</span></h1>
   <div>
-    <button class="small" id="helpBtn">How to play</button>
+    <button class="small" id="themeBtn">Theme</button>
+    <button class="small" id="helpBtn">Rules</button>
     <button class="small" id="menuBtn">Menu</button>
   </div>
 </header>
@@ -291,6 +382,7 @@
         <button class="b-host" id="hostBtn">Host online game</button>
         <button class="b-join" id="joinBtn">Join with code</button>
       </div>
+      <button class="themelink" id="themeLink">Theme: <span id="themeName">Classic</span> ›</button>
     </div>
 
     <div class="menu-panel" id="pSolo">
@@ -360,6 +452,16 @@
       <button data-color="green" style="background:var(--green)">Green</button>
       <button data-color="blue" style="background:var(--blue)">Blue</button>
     </div>
+  </div>
+</div>
+
+<!-- Theme picker -->
+<div class="modal" id="themeModal">
+  <div class="panel">
+    <h2>Theme</h2>
+    <p class="status">Only changes your screen.</p>
+    <div class="themes" id="themeList"></div>
+    <button class="go" id="themeClose">Done</button>
   </div>
 </div>
 
@@ -870,7 +972,7 @@
       lastTopId = v.top.id;
     }
     dc.appendChild(el);
-    $('colorDot').style.background = COLOR_HEX[v.color];
+    $('colorDot').style.background = `var(--${v.color})`;
     $('dirArrow').textContent = v.dir === 1 ? '↻' : '↺';
 
     // My hand
@@ -1023,6 +1125,29 @@
   $('passBtn').addEventListener('click', () => { if (myTurn() && view.drawnId != null) act({ type: 'pass' }); });
   $('helpBtn').addEventListener('click', () => $('helpModal').classList.add('show'));
   $('helpClose').addEventListener('click', () => $('helpModal').classList.remove('show'));
+
+  // ================= Themes =================
+  const THEMES = [
+    { id: 'classic', name: 'Classic', preview: 'radial-gradient(circle at 50% 35%, #1b2140, #0b0e1a)' },
+    { id: 'galaxy', name: 'Galaxy', preview: 'radial-gradient(ellipse at 20% 20%, rgba(140,70,220,.7), transparent 60%), radial-gradient(circle at 70% 60%, #1a1446, #03030c)' },
+    { id: 'moonlight', name: 'Moonlight', preview: 'radial-gradient(circle at 80% 22%, #f4f1e6 0 9px, transparent 12px), linear-gradient(180deg, #222b3d, #0a0d14 70%, #a3182f 140%)' },
+    { id: 'neon', name: 'Synthwave', preview: 'radial-gradient(circle at 80% 32%, #ffd23f 0 12px, #ff2e88 13px 17px, transparent 18px), linear-gradient(180deg, #2b0045, #0a0014)' },
+    { id: 'ember', name: 'Dragonfire', preview: 'radial-gradient(ellipse at 50% 120%, #ff6414, transparent 60%), linear-gradient(180deg, #2a140b, #070302)' }
+  ];
+  function applyTheme(id) {
+    const t = THEMES.find(x => x.id === id) || THEMES[0];
+    if (t.id === 'classic') document.body.removeAttribute('data-theme'); else document.body.dataset.theme = t.id;
+    $('themeName').textContent = t.name;
+    document.querySelectorAll('#themeList button').forEach(b => b.classList.toggle('on', b.dataset.theme === t.id));
+    store.set('cc_theme', t.id);
+  }
+  $('themeList').innerHTML = THEMES.map(t => `<button data-theme="${t.id}" style="background:${t.preview}">${t.name}</button>`).join('');
+  document.querySelectorAll('#themeList button').forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.theme)));
+  const openThemes = () => $('themeModal').classList.add('show');
+  $('themeBtn').addEventListener('click', openThemes);
+  $('themeLink').addEventListener('click', openThemes);
+  $('themeClose').addEventListener('click', () => $('themeModal').classList.remove('show'));
+  applyTheme(store.get('cc_theme') || 'classic');
 
   // ================= Fun =================
   let audio;
