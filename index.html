@@ -177,6 +177,59 @@
   .go:disabled { opacity: .4; cursor: default; }
   #turnMsg { font-size: 16px; opacity: .9; min-height: 20px; text-align: center; }
   .opp .tag { font-size: 11px; opacity: .7; }
+
+  /* ===== Teen theme ===== */
+  :root { --bg1: #1b2140; --bg2: #0b0e1a; --panel: #151a2e; --line: #2a3152; --text: #e9ecf5; --muted: #9aa3bf; --accent: #7c5cff; --hot: #ff4d8d; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: radial-gradient(circle at 50% 35%, var(--bg1), var(--bg2)); color: var(--text); }
+  h1 { font-size: 19px; font-weight: 800; letter-spacing: 4px; text-transform: uppercase; }
+  button { background: #232a45; color: var(--text); border: 1px solid var(--line); box-shadow: none; border-radius: 10px; }
+  button:active { transform: translateY(1px); box-shadow: none; }
+  .opp { background: rgba(255,255,255,.04); border: 2px solid var(--line); border-radius: 12px; }
+  .opp.active { border-color: var(--accent); transform: none; box-shadow: 0 0 0 3px rgba(124,92,255,.25); }
+  .opp .avatar { font-size: inherit; }
+  .av { display: inline-flex; width: 36px; height: 36px; border-radius: 50%; align-items: center; justify-content: center; font-weight: 800; color: #fff; font-size: 16px; }
+  .av.sm { width: 22px; height: 22px; font-size: 11px; vertical-align: middle; margin-right: 6px; }
+  .bubble { background: var(--hot); color: #fff; animation: none; border-radius: 6px; text-transform: uppercase; letter-spacing: .5px; font-size: 10px; }
+  .mini { background: #2b3152; background-image: linear-gradient(135deg, transparent 45%, var(--accent) 45% 55%, transparent 55%); border: 1.5px solid #4a5380; }
+  .opp .count, .opp .tag { color: var(--muted); }
+  #message { font-size: 17px; font-weight: 600; text-shadow: none; }
+  #turnMsg { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; }
+  #handArea { background: rgba(0,0,0,.3); border-top: 1px solid var(--line); }
+  #handTitle { color: var(--muted); font-size: 14px; letter-spacing: 1px; font-weight: 600; }
+  .card { border-width: 3px; border-radius: 10px; }
+  .card.back { background: #11152a; }
+  .card.back .oval { background: linear-gradient(135deg, var(--red), var(--yellow), var(--green), var(--blue)); }
+  .card.back .sym { color: #fff; text-shadow: 0 1px 3px #000; letter-spacing: 1px; }
+  #hand.myturn .card.playable { box-shadow: 0 0 0 3px var(--accent), 0 8px 18px rgba(0,0,0,.5); }
+  #deck.glow .card { box-shadow: 0 0 0 3px var(--accent), 0 0 20px rgba(124,92,255,.7); }
+  .modal { background: rgba(5,7,15,.75); backdrop-filter: blur(4px); }
+  .panel { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 16px; }
+  .panel h2 { font-size: 22px; letter-spacing: 1px; }
+  .panel input[type=text] { background: #0f1326; color: var(--text); border: 1px solid var(--line); border-radius: 10px; }
+  .choices button { background: #232a45; }
+  .choices button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .panel .go { background: var(--accent); color: #fff; border: 0; border-radius: 10px; font-size: 18px; }
+  .bigbtns button { border-radius: 12px; font-size: 17px; border: 0; }
+  .b-solo { background: #232a45; } .b-host { background: var(--accent); } .b-join { background: var(--hot); }
+  .back { background: transparent; color: var(--muted); }
+  .code { color: #fff; letter-spacing: 12px; }
+  .share input { background: #0f1326; color: var(--text); border: 1px solid var(--line); }
+  .plist li { background: #1d2340; }
+  .status { color: var(--muted); }
+  .stepper button { background: #232a45; }
+  .colors button { border: 0; border-radius: 12px; }
+  .check { font-weight: 500; }
+  .rules { text-align: left; margin-top: 14px; font-size: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
+  .rules .rt { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; }
+  .rules label { display: flex; gap: 8px; align-items: center; font-weight: 500; margin: 6px 0; }
+  .rules input { width: 18px; height: 18px; }
+  input[type=checkbox] { accent-color: var(--accent); }
+  header > div { display: flex; gap: 6px; }
+  @media (max-width: 560px) {
+    h1 { font-size: 15px; letter-spacing: 2px; }
+    header button.small { padding: 6px 10px; font-size: 13px; }
+  }
+  #callBtn { display: none; background: var(--hot); color: #fff; border: 0; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
 </style>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
@@ -205,7 +258,7 @@
   </div>
   <div id="message"></div>
   <div id="turnMsg"></div>
-  <button id="passBtn">Keep it &amp; pass</button>
+  <div style="display:flex;gap:8px"><button id="callBtn">Last card!</button><button id="passBtn">Keep it &amp; pass</button></div>
 </div>
 
 <div id="handArea">
@@ -217,61 +270,68 @@
 <div class="modal show" id="menu">
   <div class="panel">
     <div class="menu-panel on" id="pHome">
-      <h2>🎉 Color Clash 🎉</h2>
-      <label for="nameInput">What's your name?</label>
+      <h2>Color Clash</h2>
+      <label for="nameInput">Name</label>
       <input type="text" id="nameInput" maxlength="14" placeholder="Your name">
-      <div class="check"><input type="checkbox" id="hintsBox" checked><label for="hintsBox" style="margin:0">Show me which cards I can play</label></div>
+      <div class="check"><input type="checkbox" id="hintsBox"><label for="hintsBox" style="margin:0">Highlight playable cards</label></div>
       <div class="bigbtns">
-        <button class="b-solo" id="soloBtn">🤖 Play with computer friends</button>
-        <button class="b-host" id="hostBtn">📡 Host an online game</button>
-        <button class="b-join" id="joinBtn">🔗 Join an online game</button>
+        <button class="b-solo" id="soloBtn">Play vs bots</button>
+        <button class="b-host" id="hostBtn">Host online game</button>
+        <button class="b-join" id="joinBtn">Join with code</button>
       </div>
     </div>
 
     <div class="menu-panel" id="pSolo">
-      <h2>🤖 Computer friends</h2>
-      <label>How many friends to play against?</label>
+      <h2>Play vs bots</h2>
+      <label>Number of bots</label>
       <div class="choices" id="oppChoices">
         <button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button><button data-n="5">5</button>
       </div>
-      <button class="go" id="soloStart">Let's play!</button><br>
+      <div class="rules"><div class="rt">House rules</div>
+        <label><input type="checkbox" class="rStack"> Stacking: +2 and +4 can be stacked</label>
+        <label><input type="checkbox" class="rCall" checked> Call "Last card" or draw 2</label></div>
+      <button class="go" id="soloStart">Start</button><br>
       <button class="back" data-back>Back</button>
     </div>
 
     <div class="menu-panel" id="pHost">
-      <h2>📡 Your game room</h2>
+      <h2>Room code</h2>
       <div class="code" id="roomCode">····</div>
       <div class="status" id="hostStatus"></div>
       <div class="share"><input id="shareLink" readonly><button class="small" id="copyBtn">Copy link</button></div>
       <ul class="plist" id="hostList"></ul>
-      <div class="stepper">Computer friends: <button id="aiMinus">−</button><span id="aiCount">0</span><button id="aiPlus">+</button></div>
-      <button class="go" id="hostStart" disabled>Start game!</button><br>
+      <div class="stepper">Bots: <button id="aiMinus">−</button><span id="aiCount">0</span><button id="aiPlus">+</button></div>
+      <div class="rules"><div class="rt">House rules</div>
+        <label><input type="checkbox" class="rStack"> Stacking: +2 and +4 can be stacked</label>
+        <label><input type="checkbox" class="rCall" checked> Call "Last card" or draw 2</label></div>
+      <button class="go" id="hostStart" disabled>Start game</button><br>
       <button class="back" data-back>Back</button>
     </div>
 
     <div class="menu-panel" id="pJoin">
-      <h2>🔗 Join a game</h2>
+      <h2>Join a game</h2>
       <div id="inviteNote" class="status"></div>
       <label for="joinName">Your name</label>
       <input type="text" id="joinName" maxlength="14" placeholder="Your name">
       <label for="codeInput">Room code</label>
       <input type="text" id="codeInput" class="codein" maxlength="4" placeholder="ABCD" autocomplete="off">
-      <button class="go" id="joinGo">Join!</button>
+      <button class="go" id="joinGo">Join</button>
       <div class="status" id="joinStatus"></div>
       <ul class="plist" id="joinList"></ul>
+      <div class="status" id="joinRules"></div>
       <button class="back" data-back>Back</button>
     </div>
 
     <div class="menu-panel" id="pEnd">
       <h2 id="endTitle"></h2>
       <p id="endText"></p>
-      <button class="go" id="againBtn">Play again!</button>
+      <button class="go" id="againBtn">Rematch</button>
       <p class="status" id="endWait">Waiting for the host to start another game…</p>
       <button class="back" id="endMenu">Menu</button>
     </div>
 
     <div class="menu-panel" id="pLost">
-      <h2>😕 Oops!</h2>
+      <h2>Disconnected</h2>
       <p id="lostText">We lost the connection to the game.</p>
       <button class="go" id="lostMenu">Back to menu</button>
     </div>
@@ -281,7 +341,7 @@
 <!-- Color picker -->
 <div class="modal" id="colorModal">
   <div class="panel">
-    <h2>🌈 Pick a color!</h2>
+    <h2>Pick a color</h2>
     <div class="colors">
       <button data-color="red" style="background:var(--red)">Red</button>
       <button data-color="yellow" style="background:var(--yellow)">Yellow</button>
@@ -302,11 +362,13 @@
       <li><b>⊘ Skip</b> – the next player misses a turn.</li>
       <li><b>⇄ Reverse</b> – play changes direction.</li>
       <li><b>+2</b> – the next player picks up 2 and misses a turn.</li>
-      <li><b>🌈 Wild</b> – play it any time and pick the color.</li>
+      <li><b>✦ Wild</b> – play it any time and pick the color.</li>
       <li><b>+4 Wild</b> – pick the color, and the next player picks up 4!</li>
+      <li><b>Stacking</b> (house rule) – hit with a +2? Stack your own +2 or a +4 and pass it on. Can't stack? Take the whole pile-up.</li>
+      <li><b>Last card</b> (house rule) – when you're down to 2 cards, hit <b>Last card!</b> before you play. Forget and you draw 2.</li>
       <li><b>Online:</b> one person taps <i>Host</i> and shares the 4-letter code. Everyone else taps <i>Join</i> and types it in.</li>
     </ul>
-    <button class="go" id="helpClose">Got it!</button>
+    <button class="go" id="helpClose">Got it</button>
   </div>
 </div>
 
@@ -315,11 +377,15 @@
   const COLORS = ['red', 'yellow', 'green', 'blue'];
   const COLOR_HEX = { red: '#e53935', yellow: '#f9b000', green: '#43a047', blue: '#1e88e5' };
   const AI_FRIENDS = [
-    { name: 'Bunny', avatar: '🐰' }, { name: 'Fox', avatar: '🦊' }, { name: 'Panda', avatar: '🐼' },
-    { name: 'Koala', avatar: '🐨' }, { name: 'Tiger', avatar: '🐯' }
+    { name: 'Nova', avatar: '#8a93a8' }, { name: 'Rex', avatar: '#6f7d99' }, { name: 'Juno', avatar: '#9a8fb0' },
+    { name: 'Kai', avatar: '#7f9a95' }, { name: 'Zed', avatar: '#a3907a' }
   ];
-  const HUMAN_AVATARS = ['⭐', '🦄', '🐱', '🐶', '🐸', '🐵'];
-  const MAX_PLAYERS = 6, AI_DELAY = 1100, ROOM_PREFIX = 'color-clash-room-';
+  const HUMAN_AVATARS = ['#7c5cff', '#ff4d8d', '#00b89c', '#f0a020', '#3da5ff', '#ff6b3d'];
+  const avHtml = (p, cls = '') => {
+    const col = /^#[0-9a-f]{6}$/i.test(p.avatar) ? p.avatar : '#7c5cff';
+    return `<span class="av ${cls}" style="background:${col}">${esc((p.name || '?').trim().charAt(0).toUpperCase())}</span>`;
+  };
+  const MAX_PLAYERS = 6, AI_DELAY = 800, ROOM_PREFIX = 'color-clash-room-';
   const HEARTBEAT_MS = 2000, DROP_AFTER_MS = 20000;
 
   const $ = (id) => document.getElementById(id);
@@ -338,6 +404,7 @@
   let mode = 'solo';          // 'solo' | 'host' | 'guest'
   let hints = true, view = null, pendingWild = null, waiting = false;
   // Host / solo state
+  let rules = { stack: false, callLast: true };
   let G = null, gen = 0, seats = [], phase = 'menu', peer = null, roomCode = '', aiCount = 0, gameNo = 0, numOpp = 2;
   // Guest state
   let hostConn = null, joined = false, rejected = false, lastHeard = 0;
@@ -363,7 +430,7 @@
     for (let i = 0; i < 4; i++) { add('wild', 'wild'); add('wild', 'wild4'); }
     return shuffle(d);
   }
-  function label(v) { return { skip: '⊘', reverse: '⇄', draw2: '+2', wild: '🌈', wild4: '+4' }[v] || v; }
+  function label(v) { return { skip: '⊘', reverse: '⇄', draw2: '+2', wild: '✦', wild4: '+4' }[v] || v; }
   function cardName(c) {
     const names = { skip: 'Skip', reverse: 'Reverse', draw2: '+2', wild: 'Wild', wild4: 'Wild +4' };
     const v = names[c.value] || c.value;
@@ -372,7 +439,11 @@
 
   // ================= Game engine (runs on the host / solo device) =================
   function top() { return G.discard[G.discard.length - 1]; }
-  function canPlayG(c) { const t = top(); return c.color === 'wild' || c.color === G.color || c.value === t.value; }
+  function canPlayOn(c, t, color, pending) {
+    if (pending > 0) return c.value === 'wild4' || (c.value === 'draw2' && t.value === 'draw2');
+    return c.color === 'wild' || c.color === color || c.value === t.value;
+  }
+  function canPlayG(c) { return canPlayOn(c, top(), G.color, G.pending); }
   function drawCards(p, n) {
     const got = [];
     for (let i = 0; i < n; i++) {
@@ -383,7 +454,7 @@
         if (G.deck.length === 0) break;
       }
       const c = G.deck.pop();
-      p.hand.push(c); got.push(c);
+      p.hand.push(c); got.push(c); p.called = false;
     }
     return got;
   }
@@ -395,14 +466,14 @@
   function newGame() {
     gen++; gameNo++; phase = 'playing';
     G = { deck: buildDeck(), discard: [], players: seats, turn: 0, dir: 1, color: null, drawnId: null,
-          over: false, winner: null, msg: '', busy: true, no: gameNo };
-    seats.forEach(p => { p.hand = []; drawCards(p, 7); });
+          over: false, winner: null, msg: '', busy: true, no: gameNo, pending: 0, rules: { ...rules } };
+    seats.forEach(p => { p.hand = []; p.called = false; drawCards(p, 7); });
     let first;
     do { first = G.deck.pop(); if (isNaN(first.value)) G.deck.unshift(first); } while (isNaN(first.value));
     G.discard.push(first);
     G.color = first.color;
     G.turn = Math.floor(Math.random() * seats.length);
-    G.msg = `${seats[G.turn].avatar} ${seats[G.turn].name} goes first!`;
+    G.msg = `${seats[G.turn].name} goes first.`;
     hideMenu();
     sync();
     later(startTurn, 900);
@@ -426,12 +497,13 @@
     G.discard.push(card);
     G.color = card.color === 'wild' ? chosen : card.color;
     G.drawnId = null;
+    const called = p.called; p.called = false;
     let msg = `${p.name} played ${cardName(card)}`;
     if (card.color === 'wild') msg += ` and picked ${chosen}!`;
 
     if (p.hand.length === 0) {
       G.over = true; G.winner = pi; G.busy = true;
-      G.msg = `${p.avatar} ${p.name} won! 🎉`;
+      G.msg = `${p.name} wins.`;
       return sync();
     }
     let steps = 1;
@@ -445,9 +517,18 @@
     } else if (card.value === 'draw2' || card.value === 'wild4') {
       const n = card.value === 'draw2' ? 2 : 4;
       const v = G.players[nextIndex()];
-      drawCards(v, n);
-      msg += ` — ${v.name} picks up ${n}!`;
-      steps = 2;
+      if (G.rules.stack) {
+        G.pending += n;
+        msg += ` — ${v.name}: stack it or take ${G.pending}!`;
+      } else {
+        drawCards(v, n);
+        msg += ` — ${v.name} picks up ${n}!`;
+        steps = 2;
+      }
+    }
+    if (G.rules.callLast && p.hand.length === 1 && !called) {
+      drawCards(p, 2);
+      msg += ` · ${p.name} didn't call Last card: +2`;
     }
     G.msg = msg;
     G.busy = true;
@@ -463,7 +544,13 @@
       if (!card || (G.drawnId != null && card.id !== G.drawnId) || !canPlayG(card)) return;
       if (card.color === 'wild' && !COLORS.includes(a.color)) return;
       playCard(seat, card, a.color);
+    } else if (a.type === 'call') {
+      if (!G.rules.callLast || p.hand.length !== 2 || p.called) return;
+      p.called = true;
+      G.msg = `${p.name} calls Last card!`;
+      sync();
     } else if (a.type === 'draw') {
+      if (G.pending > 0) return takePending(p);
       if (G.drawnId != null) return;
       const [c] = drawCards(p, 1);
       if (c && canPlayG(c)) {
@@ -483,6 +570,16 @@
       sync();
       later(() => advance(1), 600);
     }
+  }
+
+  function takePending(p) {
+    const n = G.pending;
+    G.pending = 0;
+    drawCards(p, n);
+    G.msg = `${p.name} takes ${n}.`;
+    G.busy = true;
+    sync();
+    later(() => advance(1), 1000);
   }
 
   // Computer players
@@ -507,10 +604,12 @@
     if (G.over) return;
     const pi = G.turn, p = G.players[pi];
     const card = aiPick(p.hand);
+    if (card && G.rules.callLast && p.hand.length === 2 && Math.random() < 0.85) p.called = true;
+    if (!card && G.pending > 0) return takePending(p);
     const pickColor = (c) => c.color === 'wild' ? bestColor(p.hand.filter(x => x !== c)) : undefined;
     if (card) return playCard(pi, card, pickColor(card));
     const [c] = drawCards(p, 1);
-    G.msg = `${p.avatar} ${p.name} draws a card.`;
+    G.msg = `${p.name} draws.`;
     sync();
     later(() => {
       if (c && canPlayG(c)) playCard(pi, c, pickColor(c));
@@ -524,6 +623,7 @@
     return {
       no: G.no, me: i, turn: G.turn, dir: G.dir, color: G.color, top: pub(top()), msg: G.msg,
       busy: G.busy, over: G.over, winner: G.winner, drawnId: G.turn === i ? G.drawnId : null,
+      pending: G.pending, rules: G.rules, called: !!G.players[i].called,
       players: G.players.map(q => ({ name: q.name, avatar: q.avatar, count: q.hand.length, ai: q.kind === 'ai' })),
       hand: G.players[i].hand.map(pub)
     };
@@ -569,7 +669,7 @@
     peer = new Peer(ROOM_PREFIX + roomCode, PEER_OPTS);
     peer.on('open', () => {
       $('roomCode').textContent = roomCode;
-      $('hostStatus').textContent = 'Tell your friends this code, or send them the link!';
+      $('hostStatus').textContent = 'Share the code or the link.';
       const u = new URL(location.href); u.searchParams.set('room', roomCode);
       $('shareLink').value = u.toString();
       renderLobby();
@@ -597,12 +697,12 @@
   function renderLobby() {
     const all = lobbyPlayers();
     $('hostList').innerHTML = all.map(p =>
-      `<li>${p.avatar} ${esc(p.name)}${p.kind === 'local' ? ' (you, host)' : p.kind === 'ai' ? ' (computer)' : ''}</li>`).join('');
+      `<li>${avHtml(p, 'sm')}${esc(p.name)}${p.kind === 'local' ? ' (you, host)' : p.kind === 'ai' ? ' (bot)' : ''}</li>`).join('');
     $('aiCount').textContent = aiCount;
     $('hostStart').disabled = all.length < 2;
     for (const p of seats) {
       if (p.kind === 'remote' && p.conn && p.conn.open) {
-        p.conn.send({ t: 'lobby', code: roomCode, players: all.map(q => ({ name: q.name, avatar: q.avatar, ai: q.kind === 'ai' })) });
+        p.conn.send({ t: 'lobby', code: roomCode, rules, players: all.map(q => ({ name: q.name, avatar: q.avatar, ai: q.kind === 'ai' })) });
       }
     }
   }
@@ -636,7 +736,7 @@
     if (phase === 'lobby') { seats.splice(i, 1); renderLobby(); return; }
     p.kind = 'ai';
     if (!G) return;
-    G.msg = `${p.name} left — a computer will play for them.`;
+    G.msg = `${p.name} left — a bot took their seat.`;
     if (!G.over && G.turn === i && !G.busy) { G.drawnId = null; G.busy = true; later(aiMove, AI_DELAY); }
     sync();
   }
@@ -683,7 +783,9 @@
     lastHeard = Date.now();
     if (d.t === 'ping') { if (hostConn && hostConn.open) hostConn.send({ t: 'pong' }); return; }
     if (d.t === 'lobby') {
-      $('joinList').innerHTML = d.players.map(p => `<li>${esc(p.avatar)} ${esc(p.name)}${p.ai ? ' (computer)' : ''}</li>`).join('');
+      const r = d.rules || {};
+      $('joinRules').textContent = `House rules: stacking ${r.stack ? 'on' : 'off'} · Last card call ${r.callLast ? 'on' : 'off'}`;
+      $('joinList').innerHTML = d.players.map(p => `<li>${avHtml(p, 'sm')}${esc(p.name)}${p.ai ? ' (bot)' : ''}</li>`).join('');
     } else if (d.t === 'reject') {
       rejected = true; failJoin(d.reason);
     } else if (d.t === 'state' && d.view) {
@@ -701,7 +803,7 @@
   let lastTopId = null, knownIds = new Set(), lastNo = null, endShown = null;
 
   function myTurn() { return view && view.turn === view.me && !view.busy && !view.over && !waiting; }
-  function canPlayV(c) { return c.color === 'wild' || c.color === view.color || c.value === view.top.value; }
+  function canPlayV(c) { return canPlayOn(c, view.top, view.color, view.pending || 0); }
   function act(a) {
     if (mode === 'guest') {
       if (hostConn && hostConn.open) { waiting = true; hostConn.send({ t: 'act', a }); render(view); }
@@ -738,10 +840,10 @@
       const i = (v.me + k) % n, p = v.players[i];
       const d = document.createElement('div');
       d.className = 'opp' + (v.turn === i && !v.over ? ' active' : '');
-      d.innerHTML = `<div class="avatar">${esc(p.avatar)}</div><div class="name">${esc(p.name)}</div>
+      d.innerHTML = `<div class="avatar">${avHtml(p)}</div><div class="name">${esc(p.name)}</div>
         <div class="backs">${'<div class="mini"></div>'.repeat(Math.min(p.count, 10))}</div>
         <div class="count">${p.count} card${p.count === 1 ? '' : 's'}</div>
-        ${p.ai && mode !== 'solo' ? '<div class="tag">computer</div>' : ''}
+        ${p.ai && mode !== 'solo' ? '<div class="tag">bot</div>' : ''}
         ${p.count === 1 ? '<div class="bubble">Last card!</div>' : ''}`;
       opp.appendChild(d);
     }
@@ -772,8 +874,8 @@
       hand.appendChild(ce);
     }
     const me = v.players[v.me];
-    $('handTitle').textContent = `${me.avatar} ${me.name} — ${v.hand.length} card${v.hand.length === 1 ? '' : 's'}` +
-      (v.hand.length === 1 ? ' — Last card! 🎉' : '');
+    $('handTitle').textContent = `${me.name} · ${v.hand.length} card${v.hand.length === 1 ? '' : 's'}` +
+      (v.hand.length === 1 ? ' · last card' : '');
     $('handArea').style.outline = mine ? '3px solid #ffd23f' : 'none';
 
     // Messages
@@ -782,17 +884,19 @@
     if (!v.over) {
       if (v.turn === v.me) {
         if (v.busy || waiting) tm = '';
-        else if (v.drawnId != null) tm = 'Your new card matches! Play it, or keep it.';
-        else if (v.hand.some(canPlayV)) tm = '⭐ Your turn! Pick a card 👇';
-        else tm = '⭐ Your turn! No match… tap the Draw pile!';
+        else if (v.pending > 0) tm = v.hand.some(canPlayV) ? `Your turn · stack it, or draw to take ${v.pending}` : `Your turn · draw to take ${v.pending}`;
+        else if (v.drawnId != null) tm = 'Drawn card is playable · play it or keep it';
+        else if (v.hand.some(canPlayV)) tm = 'Your turn';
+        else tm = 'Your turn · no match, draw a card';
       } else {
         const t = v.players[v.turn];
-        tm = `Waiting for ${t.avatar} ${t.name}…`;
+        tm = `${t.name}'s turn`;
       }
     }
     $('turnMsg').textContent = tm;
     $('deck').classList.toggle('glow', mine && v.drawnId == null && hints && !v.hand.some(canPlayV));
     $('passBtn').style.display = mine && v.drawnId != null ? 'inline-block' : 'none';
+    $('callBtn').style.display = mine && v.rules && v.rules.callLast && v.hand.length === 2 && !v.called ? 'inline-block' : 'none';
 
     // Game over
     if (v.over && endShown !== v.no) {
@@ -805,12 +909,12 @@
   function showEnd(v) {
     const w = v.players[v.winner];
     if (v.winner === v.me) {
-      $('endTitle').textContent = '🏆 You win! 🏆';
-      $('endText').textContent = 'Amazing job! You got rid of all your cards!';
+      $('endTitle').textContent = 'You win';
+      $('endText').textContent = 'GG. Hand cleared.';
       confetti(); fanfare();
     } else {
-      $('endTitle').textContent = `${w.avatar} ${w.name} wins!`;
-      $('endText').textContent = 'So close! Want to try again?';
+      $('endTitle').textContent = `${w.name} wins`;
+      $('endText').textContent = 'Run it back?';
     }
     $('againBtn').style.display = mode === 'guest' ? 'none' : '';
     $('endWait').style.display = mode === 'guest' ? '' : 'none';
@@ -820,7 +924,7 @@
   function onCardClick(card, el) {
     if (!myTurn()) return;
     if (view.drawnId != null && card.id !== view.drawnId) { shake(el); $('turnMsg').textContent = 'You can only play the card you just drew.'; return; }
-    if (!canPlayV(card)) { shake(el); $('turnMsg').textContent = 'That one doesn’t match. Try another!'; return; }
+    if (!canPlayV(card)) { shake(el); $('turnMsg').textContent = 'Doesn\u2019t match.'; return; }
     if (card.color === 'wild') { pendingWild = card; $('colorModal').classList.add('show'); return; }
     act({ type: 'play', id: card.id });
   }
@@ -874,6 +978,21 @@
     if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, () => { $('shareLink').select(); });
     else { $('shareLink').select(); }
   });
+  $('callBtn').addEventListener('click', () => { if (myTurn()) act({ type: 'call' }); });
+  function readRules() {
+    rules = { stack: document.querySelector('.rStack').checked, callLast: document.querySelector('.rCall').checked };
+    store.set('cc_rules', JSON.stringify(rules));
+  }
+  for (const cls of ['rStack', 'rCall']) {
+    document.querySelectorAll('.' + cls).forEach(box => box.addEventListener('change', () => {
+      document.querySelectorAll('.' + cls).forEach(o => { o.checked = box.checked; });
+      readRules();
+      if (mode === 'host' && phase === 'lobby') renderLobby();
+    }));
+  }
+  try { const r = JSON.parse(store.get('cc_rules') || 'null'); if (r) rules = { stack: !!r.stack, callLast: r.callLast !== false }; } catch (e) { /* ignore */ }
+  document.querySelectorAll('.rStack').forEach(b => { b.checked = rules.stack; });
+  document.querySelectorAll('.rCall').forEach(b => { b.checked = rules.callLast; });
   $('joinGo').addEventListener('click', joinRoom);
   $('codeInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') joinRoom(); });
   document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => {
@@ -925,12 +1044,12 @@
   $('nameInput').value = store.get('cc_name') || '';
   $('joinName').value = $('nameInput').value;
   setOpp(Number(store.get('cc_opp')) || 2);
-  $('hintsBox').checked = store.get('cc_hints') !== '0';
+  $('hintsBox').checked = store.get('cc_hints') === '1';
   hints = $('hintsBox').checked;
   const invite = (params.get('room') || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
   if (invite) {
     $('codeInput').value = invite;
-    $('inviteNote').textContent = `You've been invited to room ${invite}! Type your name and tap Join.`;
+    $('inviteNote').textContent = `Invited to room ${invite} · enter your name and join.`;
     showPanel('pJoin');
     $('joinName').focus();
   }
