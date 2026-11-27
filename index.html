@@ -229,6 +229,18 @@
     h1 { font-size: 15px; letter-spacing: 2px; }
     header button.small { padding: 6px 10px; font-size: 13px; }
   }
+  /* Bigger draw pile and discard */
+  #piles .card { --cw: 120px; border-width: 4px; border-radius: 14px; }
+  #piles { gap: 36px; }
+  #colorDot { width: 52px; height: 52px; }
+  @media (max-width: 560px) {
+    #piles .card { --cw: 92px; }
+    #piles { gap: 22px; }
+    #colorDot { width: 44px; height: 44px; }
+  }
+  @media (max-height: 700px) and (min-width: 561px) {
+    #piles .card { --cw: 100px; }
+  }
   #callBtn { display: none; background: var(--hot); color: #fff; border: 0; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
 </style>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
