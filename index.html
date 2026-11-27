@@ -6,7 +6,7 @@
 <title>Color Clash</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Cinzel:wght@600;800&family=Audiowide&family=MedievalSharp&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Cinzel:wght@600;800&family=Audiowide&family=MedievalSharp&family=IM+Fell+English+SC&family=Creepster&family=Pirata+One&display=swap">
 <style>
   :root {
     --red: #e53935; --yellow: #f9b000; --green: #43a047; --blue: #1e88e5;
@@ -324,6 +324,59 @@
   }
   @keyframes rise { to { background-position: 60px -800px; } }
 
+
+  /* Wizard School: candlelit castle night */
+  body[data-theme="wizard"] {
+    --bg1: #2a1838; --bg2: #08060f; --panel: #1a1222; --line: #3a2a48; --text: #f3e9d2; --muted: #b9a98c;
+    --accent: #c9a64b; --hot: #8e1b1b; --red: #8e1b1b; --yellow: #d4a017; --green: #1f5e3b; --blue: #1d3a6e;
+    --face: #efe4c8; --edge: #c9a64b; --card-glow: 0 0 12px rgba(255,200,100,.25); --display: "IM Fell English SC", Georgia, serif;
+    --back-bg: #2a1838; --back-oval: radial-gradient(circle at 50% 50%, #f3d27a, #c9a64b 40%, #4a1430 75%);
+    background: radial-gradient(ellipse at 50% 0%, rgba(255,190,90,.18), transparent 55%), linear-gradient(180deg, var(--bg1), var(--bg2));
+  }
+  body[data-theme="wizard"]::before {
+    background-image:
+      radial-gradient(3px 6px at 40px 60px, #ffe39a, rgba(255,170,60,.5) 60%, transparent), radial-gradient(3px 6px at 150px 30px, #ffe39a, rgba(255,170,60,.5) 60%, transparent),
+      radial-gradient(3px 6px at 200px 120px, #ffe39a, rgba(255,170,60,.5) 60%, transparent), radial-gradient(3px 6px at 95px 160px, #ffe39a, rgba(255,170,60,.5) 60%, transparent),
+      radial-gradient(1px 1px at 120px 90px, #fff, transparent), radial-gradient(1px 1px at 20px 190px, #fff, transparent);
+    background-size: 240px 220px; opacity: .85; animation: float 6s ease-in-out infinite alternate;
+  }
+  @keyframes float { to { background-position: 0 -14px; } }
+
+  /* Undead: zombie graveyard in toxic fog */
+  body[data-theme="zombie"] {
+    --bg1: #1c2418; --bg2: #050704; --panel: #12160f; --line: #2b3523; --text: #e3e8d4; --muted: #9caa86;
+    --accent: #8fd14f; --hot: #b3261e; --red: #8b1a1a; --yellow: #b5a33a; --green: #5e8c31; --blue: #3e5c76;
+    --face: #d9dcc8; --edge: #7a8f5a; --card-glow: 0 0 10px rgba(140,210,80,.25); --display: "Creepster", Impact, sans-serif;
+    --back-bg: #10140d; --back-oval: radial-gradient(circle at 50% 55%, #b8e986, #5e8c31 45%, #1a2016 75%);
+    background: radial-gradient(ellipse at 50% 110%, rgba(140,210,80,.28), transparent 55%), linear-gradient(180deg, var(--bg1), var(--bg2));
+  }
+  body[data-theme="zombie"]::before {
+    background:
+      linear-gradient(180deg, transparent 50%, rgba(150,220,90,.08) 75%, rgba(150,220,90,.14)),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='120' viewBox='0 0 300 120'%3E%3Cg fill='%23030402'%3E%3Cpath d='M20 120V72a20 20 0 0 1 40 0v48z'/%3E%3Crect x='96' y='48' width='9' height='72'/%3E%3Crect x='82' y='64' width='37' height='9'/%3E%3Cpath d='M150 120V86a15 15 0 0 1 30 0v34z'/%3E%3Cpath d='M220 120V62a25 25 0 0 1 50 0v58z'/%3E%3Crect y='112' width='300' height='8'/%3E%3C/g%3E%3C/svg%3E") bottom left / 300px 120px repeat-x;
+  }
+  body[data-theme="zombie"] .card .sym { letter-spacing: 1px; }
+
+  /* Pirate: night sea and treasure maps */
+  body[data-theme="pirate"] {
+    --bg1: #0f3346; --bg2: #03111a; --panel: #0b1f2a; --line: #1d3d4f; --text: #f3e6c8; --muted: #a9b9b8;
+    --accent: #d8a31a; --hot: #b22222; --red: #b22222; --yellow: #d8a31a; --green: #2e7d5b; --blue: #1f5f8b;
+    --face: #f1e2bf; --edge: #8b5a2b; --card-glow: 0 0 10px rgba(216,163,26,.2); --display: "Pirata One", Georgia, serif;
+    --back-bg: #2b1a0e; --back-oval: radial-gradient(circle at 50% 50%, #d8a31a 0 18%, #8b5a2b 19% 42%, #1a120a 43%);
+    background: radial-gradient(circle at 18% 10%, #f4f1e6 0 22px, rgba(244,241,230,.18) 25px, transparent 80px), linear-gradient(180deg, var(--bg1), var(--bg2));
+  }
+  body[data-theme="pirate"]::before {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='40' viewBox='0 0 200 40'%3E%3Cpath fill='%23082636' d='M0 20Q25 5 50 20T100 20T150 20T200 20V40H0z'/%3E%3C/svg%3E") bottom left / 200px 40px repeat-x,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='60' viewBox='0 0 160 60'%3E%3Cpath fill='%2310394f' d='M0 30Q20 12 40 30T80 30T120 30T160 30V60H0z'/%3E%3C/svg%3E") left calc(100% - 26px) / 160px 60px repeat-x;
+    animation: waves 30s linear infinite;
+  }
+  @keyframes waves { to { background-position: 400px 100%, -320px calc(100% - 26px); } }
+
+  @media (max-width: 560px) {
+    body[data-theme="moonlight"] { background: linear-gradient(180deg, var(--bg1), var(--bg2)); }
+    body[data-theme="pirate"] { background: linear-gradient(180deg, var(--bg1), var(--bg2)); }
+  }
   /* Theme picker */
   #themeModal { z-index: 12; }
   .themes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
@@ -1132,7 +1185,10 @@
     { id: 'galaxy', name: 'Galaxy', preview: 'radial-gradient(ellipse at 20% 20%, rgba(140,70,220,.7), transparent 60%), radial-gradient(circle at 70% 60%, #1a1446, #03030c)' },
     { id: 'moonlight', name: 'Moonlight', preview: 'radial-gradient(circle at 80% 22%, #f4f1e6 0 9px, transparent 12px), linear-gradient(180deg, #222b3d, #0a0d14 70%, #a3182f 140%)' },
     { id: 'neon', name: 'Synthwave', preview: 'radial-gradient(circle at 80% 32%, #ffd23f 0 12px, #ff2e88 13px 17px, transparent 18px), linear-gradient(180deg, #2b0045, #0a0014)' },
-    { id: 'ember', name: 'Dragonfire', preview: 'radial-gradient(ellipse at 50% 120%, #ff6414, transparent 60%), linear-gradient(180deg, #2a140b, #070302)' }
+    { id: 'ember', name: 'Dragonfire', preview: 'radial-gradient(ellipse at 50% 120%, #ff6414, transparent 60%), linear-gradient(180deg, #2a140b, #070302)' },
+    { id: 'wizard', name: 'Wizard School', preview: 'radial-gradient(3px 6px at 25% 30%, #ffe39a, transparent), radial-gradient(3px 6px at 60% 20%, #ffe39a, transparent), radial-gradient(3px 6px at 82% 40%, #ffe39a, transparent), linear-gradient(180deg, #2a1838, #08060f)' },
+    { id: 'zombie', name: 'Undead', preview: 'radial-gradient(ellipse at 50% 120%, rgba(140,210,80,.7), transparent 60%), linear-gradient(180deg, #1c2418, #050704)' },
+    { id: 'pirate', name: 'Pirate', preview: 'radial-gradient(circle at 82% 25%, #f4f1e6 0 8px, transparent 10px), linear-gradient(180deg, #0f3346 60%, #082636 60%)' }
   ];
   function applyTheme(id) {
     const t = THEMES.find(x => x.id === id) || THEMES[0];

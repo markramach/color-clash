@@ -12,7 +12,7 @@ A fast match-the-card game. Play against bots, or online with friends on your ow
 - **✦ Wild**: pick the color · **+4 Wild**: pick the color and the next player picks up 4
 
 ## Themes
-Tap **Theme** to switch between Classic, Galaxy, Moonlight, Synthwave and Dragonfire. It only changes your own screen.
+Tap **Theme** to switch between Classic, Galaxy, Moonlight, Synthwave, Dragonfire, Wizard School, Undead and Pirate. It only changes your own screen.
 
 ## House rules (optional, chosen by the host)
 - **Stacking**: hit with a +2? Stack a +2 or +4 to pass it on. Can't stack? Take the whole pile-up.
